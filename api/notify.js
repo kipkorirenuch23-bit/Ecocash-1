@@ -1,76 +1,72 @@
 module.exports = async (req, res) => {
-    if (req.method !== "POST") {
-        return res.status(405).json({
-            success: false,
-            error: "Method not allowed"
-        });
+
+  if (req.method !== "POST") {
+    return res.status(405).json({
+      success: false,
+      error: "Method not allowed"
+    });
+  }
+
+  try {
+    const { text, form } = req.body || {};
+
+    if (
+      typeof text !== "string" ||
+      !text.trim()
+    ) {
+      return res.status(400).json({
+        success: false,
+        error: "Message is required"
+      });
     }
 
-    try {
-        const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-        const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
+    const token = process.env.TELEGRAM_BOT_TOKEN;
+    const chatId = process.env.TELEGRAM_CHAT_ID;
 
-        if (!BOT_TOKEN || !CHAT_ID) {
-            return res.status(500).json({
-                success: false,
-                error: "Telegram configuration missing"
-            });
-        }
-
-        const { event } = req.body || {};
-
-        const allowedEvents = [
-            "registration_started",
-            "registration_completed",
-            "support_requested"
-        ];
-
-        if (!allowedEvents.includes(event)) {
-            return res.status(400).json({
-                success: false,
-                error: "Invalid notification event"
-            });
-        }
-
-        const messages = {
-            registration_started: "A SmartCash registration was started.",
-            registration_completed: "A SmartCash registration was completed.",
-            support_requested: "A SmartCash support request was submitted."
-        };
-
-        const telegramResponse = await fetch(
-            `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    chat_id: CHAT_ID,
-                    text: "🔔 SMARTCASH NOTIFICATION\n\n" +
-                          messages[event]
-                })
-            }
-        );
-
-        const result = await telegramResponse.json();
-
-        if (!telegramResponse.ok || !result.ok) {
-            return res.status(502).json({
-                success: false,
-                error: "Telegram notification failed"
-            });
-        }
-
-        return res.status(200).json({
-            success: true,
-            message: "Notification sent"
-        });
-
-    } catch (error) {
-        return res.status(500).json({
-            success: false,
-            error: "Internal server error"
-        });
+    if (!token || !chatId) {
+      throw new Error("Telegram environment variables missing");
     }
+
+    const telegramResponse = await fetch(
+      `https://api.telegram.org/bot${token}/sendMessage`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text:
+            `SMARTCASH WEBSITE SUBMISSION\n\n` +
+            `Form: ${form || "Website form"}\n\n` +
+            `${text}`
+        })
+      }
+    );
+
+    const result = await telegramResponse.json();
+
+    if (!telegramResponse.ok || !result.ok) {
+      console.error("Telegram error:", result);
+
+      return res.status(502).json({
+        success: false,
+        error: "Telegram delivery failed"
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Notification delivered"
+    });
+
+  } catch (error) {
+
+    console.error("API error:", error);
+
+    return res.status(500).json({
+      success: false,
+      error: "Server notification failed"
+    });
+  }
 };
