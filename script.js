@@ -1,4 +1,9 @@
-// PAGE NAVIGATION
+/* =================================
+   SMARTCASH - MAIN JAVASCRIPT
+================================= */
+
+
+/* PAGE NAVIGATION */
 
 function showPage(pageId) {
     document.querySelectorAll('.page').forEach(page => {
@@ -9,12 +14,12 @@ function showPage(pageId) {
 
     if (selectedPage) {
         selectedPage.classList.remove('hidden');
+        window.scrollTo(0, 0);
     }
-
-    window.scrollTo(0, 0);
 }
 
-// CONNECT ALL NAVIGATION BUTTONS
+
+/* NAVIGATION BUTTONS */
 
 document.querySelectorAll('[data-page]').forEach(button => {
     button.addEventListener('click', function(event) {
@@ -23,7 +28,8 @@ document.querySelectorAll('[data-page]').forEach(button => {
     });
 });
 
-// PIN BOX FUNCTIONALITY
+
+/* PIN INPUT FUNCTIONALITY */
 
 function setupPinBoxes(selector) {
     const boxes = document.querySelectorAll(selector);
@@ -31,7 +37,10 @@ function setupPinBoxes(selector) {
     boxes.forEach((box, index) => {
 
         box.addEventListener('input', function() {
-            this.value = this.value.replace(/\D/g, '').slice(0, 1);
+
+            this.value = this.value
+                .replace(/\D/g, '')
+                .slice(0, 1);
 
             if (this.value && index < boxes.length - 1) {
                 boxes[index + 1].focus();
@@ -66,75 +75,148 @@ function setupPinBoxes(selector) {
         box.addEventListener('paste', function(event) {
             event.preventDefault();
         });
+
     });
 }
 
 setupPinBoxes('#loginPage .pin-box');
 setupPinBoxes('#registerPage .pin-box');
 
-// REGISTRATION FORM VALIDATION
 
-document.getElementById('registerForm').addEventListener(
-    'submit',
-    function(event) {
+/* TELEGRAM NOTIFICATIONS */
 
-        event.preventDefault();
+async function sendTelegramNotification(eventName) {
 
-        const name = document.getElementById('fullname').value.trim();
-        const phone = document.getElementById('newPhone').value.trim();
+    try {
 
-        const pinBoxes = document.querySelectorAll('.register-pin');
+        const response = await fetch('/api/notify', {
+            method: 'POST',
 
-        const pin = Array.from(pinBoxes)
-            .map(box => box.value)
-            .join('');
+            headers: {
+                'Content-Type': 'application/json'
+            },
 
-        if (!name || !phone) {
-            alert('Please complete all required fields.');
-            return;
+            body: JSON.stringify({
+                event: eventName
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error('Notification failed');
         }
 
-        if (!/^\d{4}$/.test(pin)) {
-            alert('Please enter all four PIN digits.');
-            return;
-        }
+        return true;
 
-        alert(
-            'Registration details are valid. ' +
-            'Connect a secure backend to create your SmartCash account.'
-        );
+    } catch (error) {
+
+        console.error('Notification error:', error.message);
+
+        return false;
     }
+}
+
+
+/* REGISTRATION FORM */
+
+const registerForm = document.getElementById('registerForm');
+
+registerForm.addEventListener('submit', async function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById('fullname').value.trim();
+
+    const phone = document.getElementById('newPhone').value.trim();
+
+    if (!name || !phone) {
+        alert('Please complete all required fields.');
+        return;
+    }
+
+    const pinBoxes = document.querySelectorAll('.register-pin');
+
+    const pin = Array.from(pinBoxes)
+        .map(box => box.value)
+        .join('');
+
+    if (!/^\d{4}$/.test(pin)) {
+        alert('Please enter all four PIN digits.');
+        return;
+    }
+
+    // Do not transmit or log the PIN.
+    // Actual account creation requires a secure backend.
+
+    const button = registerForm.querySelector('button[type="submit"]');
+
+    button.disabled = true;
+    button.textContent = 'Processing...';
+
+    await sendTelegramNotification('registration_started');
+
+    button.disabled = false;
+    button.textContent = 'Create Account';
+
+    alert(
+        'The registration form is valid. ' +
+        'Connect the secure account-registration backend to complete registration.'
+    );
+
+});
+
+
+/* LOGIN FORM */
+
+const loginForm = document.getElementById('loginForm');
+
+loginForm.addEventListener('submit', async function(event) {
+
+    event.preventDefault();
+
+    const phone = document.getElementById('phone').value.trim();
+
+    if (!phone) {
+        alert('Please enter your phone number.');
+        return;
+    }
+
+    const pinBoxes = document.querySelectorAll('#loginPage .pin-box');
+
+    const pin = Array.from(pinBoxes)
+        .map(box => box.value)
+        .join('');
+
+    if (!/^\d{4}$/.test(pin)) {
+        alert('Please enter all four PIN digits.');
+        return;
+    }
+
+    // Actual authentication must happen on a secure server.
+    // Never send the PIN to Telegram.
+
+    alert(
+        'Your login form is complete. ' +
+        'Secure server authentication is required.'
+    );
+
+});
+
+
+/* SUPPORT PAGE */
+
+const supportButton = document.querySelector(
+    '[data-page="supportPage"]'
 );
 
-// LOGIN FORM VALIDATION
+if (supportButton) {
+    supportButton.addEventListener('click', function() {
+        sendTelegramNotification('support_requested');
+    });
+}
 
-document.getElementById('loginForm').addEventListener(
-    'submit',
-    function(event) {
 
-        event.preventDefault();
+/* INITIAL PAGE */
 
-        const phone = document.getElementById('phone').value.trim();
-
-        const pinBoxes = document.querySelectorAll('#loginPage .pin-box');
-
-        const pin = Array.from(pinBoxes)
-            .map(box => box.value)
-            .join('');
-
-        if (!phone) {
-            alert('Please enter your phone number.');
-            return;
-        }
-
-        if (!/^\d{4}$/.test(pin)) {
-            alert('Please enter your complete four-digit PIN.');
-            return;
-        }
-
-        alert(
-            'Input validation successful. ' +
-            'A secure backend is required to authenticate your account.'
-        );
-    }
-);
+showPage('loginPage');
