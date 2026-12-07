@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123b85">
+    <title>SmartCash</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="logo">
+        <span>Smart</span><b>Cash</b>
+    </header>
+
+    <!-- LOGIN PAGE -->
+    <main id="loginPage" class="page">
+
+        <h2>Login</h2>
+
+        <form id="loginForm">
+
+            <div class="phone-box">
+                <span>🇿🇼 +263</span>
+                <input
+                    id="phone"
+                    type="tel"
+                    placeholder="Phone number"
+                    autocomplete="tel"
+                    required
+                >
+            </div>
+
+            <div class="pin-section">
+                <p>Enter your SmartCash PIN</p>
+
+                <div class="pin-container">
+                    <input class="pin-box" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 1" required>
+                    <input class="pin-box" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 2" required>
+                    <input class="pin-box" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 3" required>
+                    <input class="pin-box" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 4" required>
+                </div>
+            </div>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p class="switch">
+            Don't have an account?
+            <a href="#" data-page="registerPage">Register</a>
+        </p>
+
+    </main>
+
+    <!-- REGISTRATION PAGE -->
+    <main id="registerPage" class="page hidden">
+
+        <h2>Create Account</h2>
+
+        <form id="registerForm">
+
+            <input
+                id="fullname"
+                type="text"
+                placeholder="Full name"
+                autocomplete="name"
+                required
+            >
+
+            <div class="phone-box">
+                <span>🇿🇼 +263</span>
+                <input
+                    id="newPhone"
+                    type="tel"
+                    placeholder="Phone number"
+                    autocomplete="tel"
+                    required
+                >
+            </div>
+
+            <p class="register-pin-label">
+                Create your four-digit SmartCash PIN
+            </p>
+
+            <div class="pin-container">
+                <input class="pin-box register-pin" type="password" inputmode="numeric" maxlength="1" aria-label="New PIN digit 1" required>
+                <input class="pin-box register-pin" type="password" inputmode="numeric" maxlength="1" aria-label="New PIN digit 2" required>
+                <input class="pin-box register-pin" type="password" inputmode="numeric" maxlength="1" aria-label="New PIN digit 3" required>
+                <input class="pin-box register-pin" type="password" inputmode="numeric" maxlength="1" aria-label="New PIN digit 4" required>
+            </div>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p class="switch">
+            Already have an account?
+            <a href="#" data-page="loginPage">Login</a>
+        </p>
+
+    </main>
+
+    <!-- SUPPORT PAGE -->
+    <main id="supportPage" class="page hidden">
+
+        <h2>Help & Support</h2>
+
+        <div class="support-card">
+            <h3>Account Assistance</h3>
+            <p>Get assistance with your SmartCash account.</p>
+        </div>
+
+        <div class="support-card">
+            <h3>Registration Help</h3>
+            <p>Find guidance on creating a SmartCash account.</p>
+        </div>
+
+        <div class="support-card">
+            <h3>Security</h3>
+            <p>Keep your SmartCash PIN private and secure.</p>
+        </div>
+
+        <button type="button" data-page="loginPage">
+            Back to Login
+        </button>
+
+    </main>
+
+</div>
+
+<!-- BOTTOM FOOTER -->
+<footer>
+
+    <p class="footer-text">
+        SmartCash Services
+    </p>
+
+    <div class="footer-buttons">
+
+        <button type="button" data-page="registerPage">
+            <span class="footer-icon">👤</span>
+            <span>Register</span>
+        </button>
+
+        <button type="button" data-page="supportPage">
+            <span class="footer-icon">ℹ️</span>
+            <span>Help & Support</span>
+        </button>
+
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+  </html>
