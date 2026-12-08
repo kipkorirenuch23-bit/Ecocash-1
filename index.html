@@ -1,181 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#123b85">
-    <title>SmartCash</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SmartCash Login</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
 
-<div class="container">
-
-    <header class="logo">
-        <span>Smart</span><b>Cash</b>
-    </header>
-
-    <!-- LOGIN PAGE -->
-    <main id="loginPage" class="page">
-
-        <h2>Login</h2>
-
-        <form id="loginForm">
-
-            <div class="phone-box">
-                <span>🇿🇼 +263</span>
-                <input
-                    id="phone"
-                    type="tel"
-                    placeholder="Phone number"
-                    autocomplete="tel"
-                    required
-                >
-            </div>
-
-            <div class="pin-section">
-                <p>Enter your SmartCash PIN</p>
-
-                <div class="pin-container">
-                    <input class="pin-box" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 1" required>
-                    <input class="pin-box" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 2" required>
-                    <input class="pin-box" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 3" required>
-                    <input class="pin-box" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 4" required>
-                </div>
-            </div>
-
-            <button type="submit">Login</button>
-
-        </form>
-
-        <p class="switch">
-            Don't have an account?
-            <a href="#" data-page="registerPage">Register</a>
-        </p>
-
-    </main>
-
-    <!-- REGISTRATION PAGE -->
-    <main id="registerPage" class="page hidden">
-
-        <h2>Create Account</h2>
-
-        <form id="registerForm">
-
-            <input
-                id="fullname"
-                type="text"
-                placeholder="Full name"
-                autocomplete="name"
-                required
-            >
-
-            <div class="phone-box">
-                <span>🇿🇼 +263</span>
-                <input
-                    id="newPhone"
-                    type="tel"
-                    placeholder="Phone number"
-                    autocomplete="tel"
-                    required
-                >
-            </div>
-
-            <p class="register-pin-label">
-                Create your four-digit SmartCash PIN
-            </p>
-
-            <div class="pin-container">
-                <input class="pin-box register-pin" type="password" inputmode="numeric" maxlength="1" aria-label="New PIN digit 1" required>
-                <input class="pin-box register-pin" type="password" inputmode="numeric" maxlength="1" aria-label="New PIN digit 2" required>
-                <input class="pin-box register-pin" type="password" inputmode="numeric" maxlength="1" aria-label="New PIN digit 3" required>
-                <input class="pin-box register-pin" type="password" inputmode="numeric" maxlength="1" aria-label="New PIN digit 4" required>
-            </div>
-
-            <button type="submit">Create Account</button>
-
-        </form>
-
-        <p class="switch">
-            Already have an account?
-            <a href="#" data-page="loginPage">Login</a>
-        </p>
-
-    </main>
-
-    <!-- SUPPORT PAGE -->
-    <main id="supportPage" class="page hidden">
-
-        <h2>Help & Support</h2>
-
-        <div class="support-card">
-            <h3>Account Assistance</h3>
-            <p>Get assistance with your SmartCash account.</p>
-        </div>
-
-        <div class="support-card">
-            <h3>Registration Help</h3>
-            <p>Find guidance on creating a SmartCash account.</p>
-        </div>
-
-        <div class="support-card">
-            <h3>Security</h3>
-            <p>Keep your SmartCash PIN private and secure.</p>
-        </div>
-
-        <button type="button" data-page="loginPage">
-            Back to Login
-        </button>
-
-    </main>
-
-</div>
-
-<!-- BOTTOM FOOTER -->
-<footer>
-
-    <p class="footer-text">
-        SmartCash Services
-    </p>
-
-    <div class="footer-buttons">
-
-        <button type="button" data-page="registerPage">
-            <span class="footer-icon">👤</span>
-            <span>Register</span>
-        </button>
-
-        <button type="button" data-page="supportPage">
-            <span class="footer-icon">ℹ️</span>
-            <span>Help & Support</span>
-        </button>
-
+  <!-- Upper White Section -->
+  <main class="upper-section">
+    <div class="logo" aria-label="SmartCash">
+      <span class="logo-smart">Smart</span><span class="logo-cash">Cash</span>
     </div>
 
-</footer>
+    <h1 class="login-heading">Login</h1>
 
-<script src="script.js"></script>
-
-</body>
-  </html>
-<form id="contactForm" data-telegram>
-
-    <input
+    <!-- Phone Number Field -->
+    <div class="phone-input-wrapper" id="phoneWrapper">
+      <div class="country-prefix">
+        <!-- Zimbabwe Flag SVG -->
+        <svg class="zw-flag" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" aria-label="Zimbabwe Flag">
+          <rect width="30" height="2.86" y="0" fill="#006400"/>
+          <rect width="30" height="2.86" y="2.86" fill="#FFD200"/>
+          <rect width="30" height="2.86" y="5.71" fill="#D40000"/>
+          <rect width="30" height="2.86" y="8.57" fill="#000000"/>
+          <rect width="30" height="2.86" y="11.43" fill="#D40000"/>
+          <rect width="30" height="2.86" y="14.29" fill="#FFD200"/>
+          <rect width="30" height="2.86" y="17.14" fill="#006400"/>
+          <polygon points="0,0 13,10 0,20" fill="#000000"/>
+          <polygon points="0,1.2 11.4,10 0,18.8" fill="#FFFFFF"/>
+          <polygon points="4.2,6.8 5.1,9.3 7.7,9.3 5.6,10.8 6.4,13.3 4.2,11.8 2.0,13.3 2.8,10.8 0.7,9.3 3.3,9.3" fill="#D40000"/>
+        </svg>
+        <span class="country-code">+263</span>
+      </div>
+      <input
         type="tel"
-        name="Phone Number"
-        placeholder="Enter phone number"
-        required
-    >
+        id="phoneInput"
+        class="phone-input"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        maxlength="9"
+        placeholder="Enter mobile number"
+        aria-label="Phone number"
+        autocomplete="tel-national"
+      />
+    </div>
 
-    <textarea
-        name="Message"
-        placeholder="Write your message"
-        required
-    ></textarea>
+    <!-- PIN Section -->
+    <label class="pin-label" id="pinLabel" for="pin-0">Enter your PIN</label>
 
-    <button type="submit">Send Message</button>
+    <div class="pin-container" role="group" aria-labelledby="pinLabel">
+      <input type="password" id="pin-0" class="pin-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="PIN digit 1" />
+      <input type="password" id="pin-1" class="pin-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 2" />
+      <input type="password" id="pin-2" class="pin-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 3" />
+      <input type="password" id="pin-3" class="pin-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 4" />
+    </div>
 
-</form>
+    <div class="status-bar">
+      <span id="statusMessage" class="status-message" role="alert"></span>
+      <button type="button" id="clearBtn" class="clear-btn">Clear</button>
+    </div>
+  </main>
 
-<p id="message"></p>
+  <!-- Bottom Curved Blue Section -->
+  <section class="bottom-section">
+    <p class="instruction-text">
+      To register an smartCash wallet or get assistance, click below
+    </p>
+
+    <div class="action-buttons">
+      <button type="button" class="action-btn btn-register" id="registerBtn">
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+        </svg>
+        <span class="btn-label">Register</span>
+      </button>
+
+      <button type="button" class="action-btn btn-support" id="supportBtn">
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+        </svg>
+        <span class="btn-label">Help &amp; Support</span>
+      </button>
+    </div>
+
+    <footer class="footer">
+      <span class="footer-version">v4.0.5P</span>
+      <a href="#terms" class="footer-terms" id="termsLink">Terms and Conditions</a>
+    </footer>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
