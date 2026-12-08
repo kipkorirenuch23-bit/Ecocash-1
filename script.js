@@ -1,222 +1,212 @@
-/* =================================
-   SMARTCASH - MAIN JAVASCRIPT
-================================= */
+(function () {
+  const phoneWrapper = document.getElementById('phoneWrapper');
+  const phoneInput = document.getElementById('phoneInput');
+  const pinBoxes = Array.from(document.querySelectorAll('.pin-box'));
+  const statusMessage = document.getElementById('statusMessage');
+  const clearBtn = document.getElementById('clearBtn');
 
+  // Focus phone input when anywhere on the wrapper is tapped
+  phoneWrapper.addEventListener('click', () => {
+    phoneInput.focus();
+  });
 
-/* PAGE NAVIGATION */
+  phoneInput.addEventListener('focus', () => {
+    phoneWrapper.classList.add('focused');
+  });
 
-function showPage(pageId) {
-    document.querySelectorAll('.page').forEach(page => {
-        page.classList.add('hidden');
+  phoneInput.addEventListener('blur', () => {
+    phoneWrapper.classList.remove('focused');
+  });
+
+  // Enforce digits only on phone number input
+  phoneInput.addEventListener('input', (e) => {
+    const cleaned = e.target.value.replace(/\D/g, '').slice(0, 9);
+    e.target.value = cleaned;
+    phoneWrapper.classList.remove('error');
+    updateClearVisibility();
+    clearStatus();
+  });
+
+  function getPinValue() {
+    return pinBoxes.map(box => box.value).join('');
+  }
+
+  function clearStatus() {
+    statusMessage.textContent = '';
+    statusMessage.classList.remove('success');
+    pinBoxes.forEach(b => b.classList.remove('error'));
+  }
+
+  function updateClearVisibility() {
+    const hasInput = phoneInput.value.length > 0 || getPinValue().length > 0;
+    clearBtn.classList.toggle('visible', hasInput);
+  }
+
+  function resetForm() {
+    phoneInput.value = '';
+    pinBoxes.forEach(box => {
+      box.value = '';
+      box.classList.remove('error');
     });
+    phoneWrapper.classList.remove('error');
+    clearStatus();
+    updateClearVisibility();
+    phoneInput.focus();
+  }
 
-    const selectedPage = document.getElementById(pageId);
+  clearBtn.addEventListener('click', resetForm);
 
-    if (selectedPage) {
-        selectedPage.classList.remove('hidden');
-        window.scrollTo(0, 0);
+  function validateAndAttemptLogin() {
+    const phone = phoneInput.value.trim();
+    const pin = getPinValue();
+
+    clearStatus();
+
+    if (phone.length < 9) {
+      phoneWrapper.classList.add('error');
+      statusMessage.textContent = 'Please enter a valid 9-digit Zimbabwe mobile number.';
+      phoneInput.focus();
+      return false;
     }
-}
 
+    if (pin.length < 4) {
+      pinBoxes.forEach(box => {
+        if (!box.value) box.classList.add('error');
+      });
+      statusMessage.textContent = 'Please enter all 4 digits of your PIN.';
+      return false;
+    }
 
-/* NAVIGATION BUTTONS */
+    // All 4 digits entered and valid phone number present — ready for submission
+    statusMessage.classList.add('success');
+    statusMessage.textContent = 'Ready to authenticate +263 ' + phone;
+    return true;
+  }
 
-document.querySelectorAll('[data-page]').forEach(button => {
-    button.addEventListener('click', function(event) {
-        event.preventDefault();
-        showPage(this.dataset.page);
-    });
-});
-
-
-/* PIN INPUT FUNCTIONALITY */
-
-function setupPinBoxes(selector) {
-    const boxes = document.querySelectorAll(selector);
-
-    boxes.forEach((box, index) => {
-
-        box.addEventListener('input', function() {
-
-            this.value = this.value
-                .replace(/\D/g, '')
-                .slice(0, 1);
-
-            if (this.value && index < boxes.length - 1) {
-                boxes[index + 1].focus();
-            }
-        });
-
-        box.addEventListener('keydown', function(event) {
-
-            if (
-                event.key === 'Backspace' &&
-                !this.value &&
-                index > 0
-            ) {
-                boxes[index - 1].focus();
-            }
-
-            if (
-                event.key === 'ArrowLeft' &&
-                index > 0
-            ) {
-                boxes[index - 1].focus();
-            }
-
-            if (
-                event.key === 'ArrowRight' &&
-                index < boxes.length - 1
-            ) {
-                boxes[index + 1].focus();
-            }
-        });
-
-        box.addEventListener('paste', function(event) {
-            event.preventDefault();
-        });
-
-    });
-}
-
-setupPinBoxes('#loginPage .pin-box');
-setupPinBoxes('#registerPage .pin-box');
-
-
-/* TELEGRAM NOTIFICATIONS */
-
-async function sendTelegramNotification(eventName) {
-
-    try {
-
-        const response = await fetch('/api/notify', {
-            method: 'POST',
-
-            headers: {
-                'Content-Type': 'application/json'
-            },
-
-            body: JSON.stringify({
-                event: eventName
-            })
-        });
-
-        const result = await response.json();
-
-        if (!response.ok || !result.success) {
-            throw new Error('Notification failed');
+  pinBoxes.forEach((box, index) => {
+    // Prevent non-numeric keystrokes
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'Backspace') {
+        if (box.value === '' && index > 0) {
+          e.preventDefault();
+          pinBoxes[index - 1].value = '';
+          pinBoxes[index - 1].focus();
+          updateClearVisibility();
         }
-
-        return true;
-
-    } catch (error) {
-
-        console.error('Notification error:', error.message);
-
-        return false;
-    }
-}
-
-
-/* REGISTRATION FORM */
-
-const registerForm = document.getElementById('registerForm');
-
-registerForm.addEventListener('submit', async function(event) {
-
-    event.preventDefault();
-
-    const name = document.getElementById('fullname').value.trim();
-
-    const phone = document.getElementById('newPhone').value.trim();
-
-    if (!name || !phone) {
-        alert('Please complete all required fields.');
+        clearStatus();
         return;
-    }
+      }
 
-    const pinBoxes = document.querySelectorAll('.register-pin');
-
-    const pin = Array.from(pinBoxes)
-        .map(box => box.value)
-        .join('');
-
-    if (!/^\d{4}$/.test(pin)) {
-        alert('Please enter all four PIN digits.');
+      if (e.key === 'ArrowLeft' && index > 0) {
+        e.preventDefault();
+        pinBoxes[index - 1].focus();
         return;
-    }
+      }
 
-    // Do not transmit or log the PIN.
-    // Actual account creation requires a secure backend.
-
-    const button = registerForm.querySelector('button[type="submit"]');
-
-    button.disabled = true;
-    button.textContent = 'Processing...';
-
-    await sendTelegramNotification('registration_started');
-
-    button.disabled = false;
-    button.textContent = 'Create Account';
-
-    alert(
-        'The registration form is valid. ' +
-        'Connect the secure account-registration backend to complete registration.'
-    );
-
-});
-
-
-/* LOGIN FORM */
-
-const loginForm = document.getElementById('loginForm');
-
-loginForm.addEventListener('submit', async function(event) {
-
-    event.preventDefault();
-
-    const phone = document.getElementById('phone').value.trim();
-
-    if (!phone) {
-        alert('Please enter your phone number.');
+      if (e.key === 'ArrowRight' && index < pinBoxes.length - 1) {
+        e.preventDefault();
+        pinBoxes[index + 1].focus();
         return;
-    }
+      }
 
-    const pinBoxes = document.querySelectorAll('#loginPage .pin-box');
-
-    const pin = Array.from(pinBoxes)
-        .map(box => box.value)
-        .join('');
-
-    if (!/^\d{4}$/.test(pin)) {
-        alert('Please enter all four PIN digits.');
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        validateAndAttemptLogin();
         return;
-    }
+      }
 
-    // Actual authentication must happen on a secure server.
-    // Never send the PIN to Telegram.
+      // Allow control/navigation keys
+      if (e.ctrlKey || e.metaKey || e.altKey || e.key.length > 1) {
+        return;
+      }
 
-    alert(
-        'Your login form is complete. ' +
-        'Secure server authentication is required.'
-    );
-
-});
-
-
-/* SUPPORT PAGE */
-
-const supportButton = document.querySelector(
-    '[data-page="supportPage"]'
-);
-
-if (supportButton) {
-    supportButton.addEventListener('click', function() {
-        sendTelegramNotification('support_requested');
+      // Block anything other than 0-9
+      if (!/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+      }
     });
-}
 
+    // Handle input & auto-advance (including Android virtual keyboards)
+    box.addEventListener('input', (e) => {
+      const digits = e.target.value.replace(/\D/g, '');
 
-/* INITIAL PAGE */
+      if (digits.length === 0) {
+        e.target.value = '';
+        updateClearVisibility();
+        return;
+      }
 
-showPage('loginPage');
+      // Handle multi-digit autofill or paste into a single input
+      if (digits.length > 1) {
+        for (let i = 0; i < pinBoxes.length; i++) {
+          pinBoxes[i].value = digits[i] || '';
+        }
+        const nextEmpty = pinBoxes.findIndex(b => b.value === '');
+        if (nextEmpty !== -1) {
+          pinBoxes[nextEmpty].focus();
+        } else {
+          pinBoxes[pinBoxes.length - 1].focus();
+          validateAndAttemptLogin();
+        }
+        updateClearVisibility();
+        return;
+      }
+
+      e.target.value = digits.charAt(0);
+      clearStatus();
+      updateClearVisibility();
+
+      if (index < pinBoxes.length - 1) {
+        pinBoxes[index + 1].focus();
+      } else {
+        // Do not submit before all 4 digits are entered; validate once 4th digit is filled
+        validateAndAttemptLogin();
+      }
+    });
+
+    // Handle pasting a 4-digit PIN into any box
+    box.addEventListener('paste', (e) => {
+      e.preventDefault();
+      const pastedText = (e.clipboardData || window.clipboardData).getData('text');
+      const digits = pastedText.replace(/\D/g, '').slice(0, 4);
+
+      if (!digits) return;
+
+      pinBoxes.forEach((b, i) => {
+        b.value = digits[i] || '';
+      });
+
+      clearStatus();
+      updateClearVisibility();
+
+      if (digits.length < 4) {
+        pinBoxes[digits.length].focus();
+      } else {
+        pinBoxes[3].focus();
+        validateAndAttemptLogin();
+      }
+    });
+
+    // Select existing digit on focus for easy replacement
+    box.addEventListener('focus', () => {
+      box.select();
+    });
+  });
+
+  // Bottom buttons & footer interactions
+  document.getElementById('registerBtn').addEventListener('click', () => {
+    statusMessage.classList.add('success');
+    statusMessage.textContent = 'Navigating to SmartCash Wallet Registration...';
+  });
+
+  document.getElementById('supportBtn').addEventListener('click', () => {
+    statusMessage.classList.add('success');
+    statusMessage.textContent = 'Opening Help & Support...';
+  });
+
+  document.getElementById('termsLink').addEventListener('click', (e) => {
+    e.preventDefault();
+    statusMessage.classList.add('success');
+    statusMessage.textContent = 'Opening Terms and Conditions...';
+  });
+})();
