@@ -1,95 +1,86 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SmartCash Login</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hanton Cash | Home</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span>Hanton</span><strong>Cash</strong></a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="site-nav">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="application.html">Apply</a>
+      <a href="message.html">Message &amp; Feedback</a>
+    </nav>
+  </header>
 
-  <!-- Upper White Section -->
-  <main class="upper-section">
-    <div class="logo" aria-label="SmartCash">
-      <span class="logo-smart">Smart</span><span class="logo-cash">Cash</span>
-    </div>
+  <main class="home-wrap">
+    <section class="home-card">
+      <h1>Get Your Loan Information Fast</h1>
+      <p class="subtitle">Simple application • Clear information • Flexible terms</p>
 
-    <h1 class="login-heading">Login</h1>
+      <section class="calculator">
+        <h2>Loan Calculator</h2>
 
-    <!-- Phone Number Field -->
-    <div class="phone-input-wrapper" id="phoneWrapper">
-      <div class="country-prefix">
-        <!-- Zimbabwe Flag SVG -->
-        <svg class="zw-flag" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" aria-label="Zimbabwe Flag">
-          <rect width="30" height="2.86" y="0" fill="#006400"/>
-          <rect width="30" height="2.86" y="2.86" fill="#FFD200"/>
-          <rect width="30" height="2.86" y="5.71" fill="#D40000"/>
-          <rect width="30" height="2.86" y="8.57" fill="#000000"/>
-          <rect width="30" height="2.86" y="11.43" fill="#D40000"/>
-          <rect width="30" height="2.86" y="14.29" fill="#FFD200"/>
-          <rect width="30" height="2.86" y="17.14" fill="#006400"/>
-          <polygon points="0,0 13,10 0,20" fill="#000000"/>
-          <polygon points="0,1.2 11.4,10 0,18.8" fill="#FFFFFF"/>
-          <polygon points="4.2,6.8 5.1,9.3 7.7,9.3 5.6,10.8 6.4,13.3 4.2,11.8 2.0,13.3 2.8,10.8 0.7,9.3 3.3,9.3" fill="#D40000"/>
-        </svg>
-        <span class="country-code">+263</span>
+        <div class="range-heading">
+          <label for="loanAmount">Loan Amount</label>
+          <output id="amountOutput">$5,000</output>
+        </div>
+
+        <input id="loanAmount" type="range" min="100" max="5000" step="100" value="5000">
+        <div class="range-limits">
+          <span>$100</span>
+          <span>$5,000</span>
+        </div>
+
+        <div class="range-heading term-heading">
+          <label for="loanTerm">Loan Term</label>
+          <output id="termOutput">12 months</output>
+        </div>
+
+        <input id="loanTerm" type="range" min="6" max="60" step="1" value="12">
+        <div class="range-limits">
+          <span>6 months</span>
+          <span>60 months</span>
+        </div>
+
+        <div class="payment-row">
+          <span>Illustrative Monthly Payment</span>
+          <strong id="paymentOutput">$450</strong>
+        </div>
+
+        <p class="fine-print">
+          Estimate for demonstration only. This is not a loan offer or approval.
+        </p>
+      </section>
+
+      <a class="primary-button" href="application.html">APPLY NOW</a>
+
+      <div class="benefits">
+        <div class="benefit">
+          <span>⚡</span>
+          <b>Simple Process</b>
+          <small>Easy online form</small>
+        </div>
+
+        <div class="benefit">
+          <span>💰</span>
+          <b>Clear Terms</b>
+          <small>Review before applying</small>
+        </div>
+
+        <div class="benefit">
+          <span>🔒</span>
+          <b>Privacy</b>
+          <small>Information handled securely</small>
+        </div>
       </div>
-      <input
-        type="tel"
-        id="phoneInput"
-        class="phone-input"
-        inputmode="numeric"
-        pattern="[0-9]*"
-        maxlength="9"
-        placeholder="Enter mobile number"
-        aria-label="Phone number"
-        autocomplete="tel-national"
-      />
-    </div>
-
-    <!-- PIN Section -->
-    <label class="pin-label" id="pinLabel" for="pin-0">Enter your PIN</label>
-
-    <div class="pin-container" role="group" aria-labelledby="pinLabel">
-      <input type="password" id="pin-0" class="pin-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="PIN digit 1" />
-      <input type="password" id="pin-1" class="pin-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 2" />
-      <input type="password" id="pin-2" class="pin-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 3" />
-      <input type="password" id="pin-3" class="pin-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 4" />
-    </div>
-
-    <div class="status-bar">
-      <span id="statusMessage" class="status-message" role="alert"></span>
-      <button type="button" id="clearBtn" class="clear-btn">Clear</button>
-    </div>
+    </section>
   </main>
-
-  <!-- Bottom Curved Blue Section -->
-  <section class="bottom-section">
-    <p class="instruction-text">
-      To register an smartCash wallet or get assistance, click below
-    </p>
-
-    <div class="action-buttons">
-      <button type="button" class="action-btn btn-register" id="registerBtn">
-        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-        </svg>
-        <span class="btn-label">Register</span>
-      </button>
-
-      <button type="button" class="action-btn btn-support" id="supportBtn">
-        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
-        </svg>
-        <span class="btn-label">Help &amp; Support</span>
-      </button>
-    </div>
-
-    <footer class="footer">
-      <span class="footer-version">v4.0.5P</span>
-      <a href="#terms" class="footer-terms" id="termsLink">Terms and Conditions</a>
-    </footer>
-  </section>
 
   <script src="script.js"></script>
 </body>
